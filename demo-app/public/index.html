@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Demo App - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Login</h2>
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" data-test="username" placeholder="Enter standard_user">
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" data-test="password" placeholder="Enter secret_sauce">
+        </div>
+        <button id="login" class="btn" data-test="login-button">Login</button>
+        <div id="error-msg" style="color: red; display: none; margin-top: 10px;">Invalid credentials</div>
+    </div>
+
+    <script>
+        document.getElementById('login').addEventListener('click', () => {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            if (user === 'standard_user' && pass === 'secret_sauce') {
+                window.localStorage.setItem('token', 'fake-jwt');
+                window.location.href = '/products';
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

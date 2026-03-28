@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Demo App - Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Your Cart</h2>
+        <div id="cart-items">
+            <!-- Simulated cart items -->
+            <div class="product">
+                <div>
+                    <h3>Backpack Product</h3>
+                    <p>$29.99</p>
+                </div>
+                <button class="btn" style="width: 120px; background-color: #fa5252;">Remove</button>
+            </div>
+        </div>
+        <div style="margin-top: 20px; text-align: right;">
+            <button onclick="location.href='/products'" class="btn" style="width: auto; background-color: #868e96;">Continue Shopping</button>
+            <button onclick="location.href='/checkout'" class="btn" style="width: auto;" data-test="checkout-button">Checkout</button>
+        </div>
+    </div>
+</body>
+</html>

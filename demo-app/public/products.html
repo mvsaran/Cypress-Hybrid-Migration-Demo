@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Demo App - Products</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="cart-header">
+            <h2>Products</h2>
+            <button onclick="location.href='/cart'" class="btn" style="width: auto;" data-test="shopping-cart-link">Cart (<span id="cart-count">0</span>)</button>
+        </div>
+        
+        <div class="product">
+            <div>
+                <h3>Backpack Product</h3>
+                <p>$29.99</p>
+            </div>
+            <button class="btn add-to-cart" style="width: 120px;" data-test="add-to-cart-backpack">Add to Cart</button>
+        </div>
+        <div class="product">
+            <div>
+                <h3>Bike Light</h3>
+                <p>$9.99</p>
+            </div>
+            <button class="btn add-to-cart" style="width: 120px;" data-test="add-to-cart-bike-light">Add to Cart</button>
+        </div>
+    </div>
+
+    <script>
+        if (!window.localStorage.getItem('token')) {
+            window.location.href = '/login';
+        }
+
+        let cart = parseInt(window.localStorage.getItem('cartCount') || '0');
+        document.getElementById('cart-count').innerText = cart;
+
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                cart++;
+                document.getElementById('cart-count').innerText = cart;
+                window.localStorage.setItem('cartCount', cart);
+                e.target.innerText = 'Remove';
+                e.target.style.backgroundColor = '#fa5252';
+            });
+        });
+    </script>
+</body>
+</html>
